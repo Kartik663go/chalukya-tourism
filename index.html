@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deccan Trails — Bagalkot Heritage & Local Business Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+          },
+          colors: {
+            sandstone: {
+              50: '#FAF7F2',
+              100: '#F2ECE1',
+              200: '#E5DEC9',
+              300: '#D4C7AD',
+              800: '#3D352E',
+              900: '#1F2933',
+            },
+            terracotta: {
+              500: '#B25435',
+              600: '#9E472A',
+              700: '#823820',
+            },
+            forest: {
+              600: '#2B4C3F',
+              700: '#213B31',
+              800: '#182C24',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-sandstone-50 text-sandstone-900 antialiased">
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Header & Trilingual Switcher -->
+  <header class="sticky top-0 z-40 bg-sandstone-50/95 backdrop-blur-xs border-b border-sandstone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-terracotta-600 text-white flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 21V11a8 8 0 0 1 16 0v10" stroke-linecap="round"/>
+            <path d="M8 21v-8a4 4 0 0 1 8 0v8" stroke-linecap="round"/>
+            <path d="M2 21h20" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif font-bold text-xl tracking-tight text-sandstone-900 block leading-none">Deccan Trails</span>
+          <span data-i18n="brandSubtitle" class="text-[11px] font-medium text-sandstone-800/80 block mt-0.5">Bagalkot Heritage & Local Business Portal</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-sandstone-800">
+        <a href="#directory-section" data-i18n="navDirectory" class="hover:text-terracotta-600 transition-colors">Directory & Local Biz</a>
+        <a href="#planner-section" class="hover:text-terracotta-600 transition-colors flex items-center gap-1.5">
+          <span data-i18n="navPlanner">3-Day Circuit Plan</span>
+          <span id="nav-plan-count" class="px-2 py-0.5 text-xs font-bold rounded-full bg-forest-600 text-white">10</span>
+        </a>
+        <a href="#footer-section" data-i18n="navAbout" class="hover:text-terracotta-600 transition-colors">Help Desk</a>
+      </nav>
+
+      <!-- Trilingual Switcher + List Business Button -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="inline-flex rounded-xl border border-sandstone-200 bg-white p-0.5 text-xs font-semibold" role="group" aria-label="Language Switcher">
+          <button onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2.5 py-1.5 rounded-lg bg-sandstone-900 text-white cursor-pointer">English</button>
+          <button onclick="setLanguage('kn')" id="lang-kn" class="lang-btn px-2.5 py-1.5 rounded-lg text-sandstone-800 hover:bg-sandstone-100 cursor-pointer">ಕನ್ನಡ</button>
+          <button onclick="setLanguage('hi')" id="lang-hi" class="lang-btn px-2.5 py-1.5 rounded-lg text-sandstone-800 hover:bg-sandstone-100 cursor-pointer">हिन्दी</button>
+        </div>
+
+        <button onclick="openVendorModal()" data-i18n="btnListBiz" class="px-3.5 py-2 rounded-xl bg-forest-600 hover:bg-forest-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+          List Your Business
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="relative bg-sandstone-900 text-white overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Badami_cave_temples_view.jpg?width=1600"
+        onerror="this.src='https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80'"
+        alt="Badami Cave Temples and Sandstone Cliffs"
+        class="w-full h-full object-cover opacity-40"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-sandstone-900 via-sandstone-900/75 to-sandstone-900/45"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="max-w-3xl">
+        <span data-i18n="heroBadge" class="inline-block px-3 py-1 rounded-lg bg-white/15 border border-white/20 text-sandstone-100 text-xs font-semibold tracking-wide uppercase mb-4">
+          Bagalkot · Badami · Pattadakal · Kudalasangama · Almatti
+        </span>
+        <h1 data-i18n="heroTitle" class="font-serif font-bold text-3xl sm:text-5xl leading-tight text-white mb-4">
+          Explore Chalukya Heritage & Local Enterprises Across Bagalkot.
+        </h1>
+        <p data-i18n="heroSubtitle" class="text-sandstone-200 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+          Plan an affordable ₹500 three-day circuit covering Banashankari, Badami, Shivayogi Mandir, Mahakuta, Pattadakal, Aihole, Kudalasangama, and Almatti Krishna Garden.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="bg-white p-2 rounded-2xl border border-sandstone-200 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <div class="flex-1 flex items-center gap-2.5 px-3 py-2">
+            <svg class="w-5 h-5 text-sandstone-800/50 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              id="hero-search"
+              type="text"
+              data-i18n-placeholder="searchPlaceholder"
+              placeholder="Search Banashankari, Badami, Mahakuta, Almatti, Mayura Krishna..."
+              oninput="syncSearch(this.value)"
+              class="w-full text-sm text-sandstone-900 placeholder-sandstone-800/50 focus:outline-none bg-transparent"
+            />
+          </div>
+          <a href="#directory-section" data-i18n="btnExplore" class="px-6 py-3 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold text-sm text-center transition">
+            Explore Circuit
+          </a>
+        </div>
+
+        <!-- Quick Landmark Tags -->
+        <div class="mt-4 flex flex-wrap items-center gap-2 text-xs text-sandstone-200">
+          <span data-i18n="quickLabel" class="text-sandstone-300 font-medium">Quick stops:</span>
+          <button onclick="quickLookup('Banashankari')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition cursor-pointer">Banashankari Temple</button>
+          <button onclick="quickLookup('Shivayogi')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition cursor-pointer">Shivayogi Mandir</button>
+          <button onclick="quickLookup('Mahakuta')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition cursor-pointer">Mahakuta Temple</button>
+          <button onclick="quickLookup('Almatti')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition cursor-pointer">Almatti Krishna Garden</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Circuit Summary Strip -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
+    <div class="bg-white rounded-2xl border border-sandstone-200 p-5 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-sandstone-100 border border-sandstone-200 text-terracotta-600 flex items-center justify-center shrink-0 font-serif font-bold text-sm">
+          3D
+        </div>
+        <div>
+          <span data-i18n="stripBudgetLabel" class="text-[11px] font-bold uppercase tracking-wider text-terracotta-600 block">3-Day Circuit Estimate</span>
+          <span class="font-serif font-bold text-lg text-sandstone-900">₹500 Total (Entry & Meals)</span>
+        </div>
+      </div>
+      <div class="border-t md:border-t-0 md:border-l border-sandstone-200 pt-3 md:pt-0 md:pl-5">
+        <span data-i18n="stripRouteLabel" class="text-[11px] font-bold uppercase tracking-wider text-forest-700 block">Route Coverage</span>
+        <span class="text-xs sm:text-sm font-medium text-sandstone-800">Badami · Shivayogi Mandir · Mahakuta · Pattadakal · Aihole · Kudalasangama · Almatti</span>
+      </div>
+      <div class="border-t md:border-t-0 md:border-l border-sandstone-200 pt-3 md:pt-0 md:pl-5 flex items-center justify-between">
+        <div>
+          <span data-i18n="stripWeatherLabel" class="text-[11px] font-bold uppercase tracking-wider text-sandstone-800/70 block">Bagalkot District Desk</span>
+          <span class="text-xs sm:text-sm font-semibold text-sandstone-900">27°C · Roads & ASI Gates Open</span>
+        </div>
+        <a href="#planner-section" data-i18n="btnJumpPlanner" class="px-3 py-1.5 rounded-lg bg-sandstone-100 hover:bg-sandstone-200 text-xs font-bold text-sandstone-900">
+          View Plan
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+    <!-- 1. Regional Directory & Local Businesses -->
+    <section id="directory-section">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span data-i18n="dirEyebrow" class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Regional Directory</span>
+          <h2 data-i18n="dirHeading" class="font-serif font-bold text-2xl sm:text-3xl text-sandstone-900 mt-1">
+            Temples, Monuments & Local Businesses
+          </h2>
+          <p data-i18n="dirSubheading" class="text-sm text-sandstone-800/80 mt-1">
+            Click "Change Photo" on any card to upload your own original camera photo or paste an image link.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input
+            id="dir-search"
+            type="text"
+            data-i18n-placeholder="filterPlaceholder"
+            placeholder="Filter by name or town..."
+            oninput="syncSearch(this.value)"
+            class="px-3.5 py-2 rounded-xl border border-sandstone-200 bg-white text-sm focus:outline-none focus:border-terracotta-600 w-full sm:w-56"
+          />
+          <select id="dir-sort" onchange="changeSort(this.value)" class="px-3.5 py-2 rounded-xl border border-sandstone-200 bg-white text-sm font-medium text-sandstone-800 focus:outline-none cursor-pointer">
+            <option value="recommended">Circuit Order</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-3 mb-4">
+        <button onclick="filterByCategory('All')" data-cat="All" data-i18n="catAll" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-sandstone-900 text-white cursor-pointer">All Listings</button>
+        <button onclick="filterByCategory('Attraction')" data-cat="Attraction" data-i18n="catAttraction" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-white border border-sandstone-200 text-sandstone-800 hover:border-terracotta-600 cursor-pointer">Attractions & Temples</button>
+        <button onclick="filterByCategory('Local Dining')" data-cat="Local Dining" data-i18n="catDining" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-white border border-sandstone-200 text-sandstone-800 hover:border-terracotta-600 cursor-pointer">Local Dining</button>
+        <button onclick="filterByCategory('Stays & Dining')" data-cat="Stays & Dining" data-i18n="catStays" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-white border border-sandstone-200 text-sandstone-800 hover:border-terracotta-600 cursor-pointer">Stays & Dining</button>
+        <button onclick="filterByCategory('Artisans & Shops')" data-cat="Artisans & Shops" data-i18n="catArtisans" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-white border border-sandstone-200 text-sandstone-800 hover:border-terracotta-600 cursor-pointer">Artisans & Shops</button>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-sandstone-800/75 mb-4">
+        <span id="listing-count-text">Showing 11 listings</span>
+        <div class="flex items-center gap-4">
+          <button id="reset-custom-photos-btn" onclick="resetCustomPhotos()" class="hidden text-forest-700 font-semibold hover:underline cursor-pointer">Restore Default Photos</button>
+          <button id="clear-filter-btn" onclick="resetAllFilters()" class="hidden text-terracotta-600 font-semibold hover:underline cursor-pointer">Reset Filters</button>
+        </div>
+      </div>
+
+      <!-- Directory Cards Grid -->
+      <div id="places-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Empty Search State -->
+      <div id="no-results-box" class="hidden bg-white rounded-2xl border border-sandstone-200 p-10 text-center">
+        <h3 class="font-serif font-bold text-lg text-sandstone-900">No matching listings found</h3>
+        <p class="text-sm text-sandstone-800/75 mt-1">Clear the search filter or select All Listings.</p>
+        <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-xl bg-terracotta-600 text-white text-xs font-semibold cursor-pointer">Show All Listings</button>
+      </div>
+    </section>
+
+    <!-- 2. 3-Day Circuit Itinerary Planner -->
+    <section id="planner-section" class="scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-sandstone-200 overflow-hidden">
+        <!-- Planner Top Header -->
+        <div class="bg-forest-800 text-white p-6 sm:p-8">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div>
+              <span data-i18n="plannerEyebrow" class="text-xs font-bold uppercase tracking-wider text-sandstone-300">3-Day Budget Circuit</span>
+              <h2 data-i18n="plannerHeading" class="font-serif font-bold text-2xl sm:text-3xl text-white mt-1">Bagalkot & Badami 3-Day Itinerary</h2>
+              <p data-i18n="plannerSubheading" class="text-sm text-sandstone-200 mt-1">
+                Pre-scheduled across Day 1, Day 2, and Day 3 with a total estimated budget of ₹500.
+              </p>
+            </div>
+
+            <!-- Totals Box -->
+            <div class="grid grid-cols-2 gap-4 bg-forest-700 border border-forest-600 rounded-xl p-4 shrink-0">
+              <div>
+                <span data-i18n="labelTotalStops" class="text-[11px] uppercase text-sandstone-300 block">Total Stops</span>
+                <span id="summary-stops" class="font-serif font-bold text-2xl text-white">10</span>
+              </div>
+              <div class="border-l border-forest-600 pl-4">
+                <span data-i18n="labelTotalCost" class="text-[11px] uppercase text-sandstone-300 block">3-Day Est. Cost</span>
+                <span id="summary-cost" class="font-serif font-bold text-2xl text-amber-300">₹500</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Day Tabs & Reset Button -->
+          <div class="mt-6 pt-5 border-t border-forest-700 flex flex-wrap items-center justify-between gap-3">
+            <div id="day-tabs" class="flex items-center gap-2 overflow-x-auto"></div>
+            <button onclick="restoreDefaultCircuit()" data-i18n="btnResetCircuit" class="px-3.5 py-2 rounded-xl bg-terracotta-600 hover:bg-terracotta-500 text-xs font-semibold text-white transition cursor-pointer">
+              Reset Default Circuit
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Day Schedule -->
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 id="day-title" class="font-serif font-bold text-xl text-sandstone-900">Day 1 Schedule</h3>
+                <p id="day-subtitle" class="text-xs text-sandstone-800/75 mt-0.5"></p>
+              </div>
+              <span id="day-cost-pill" class="px-3 py-1 rounded-lg bg-sandstone-100 border border-sandstone-200 text-xs font-bold text-sandstone-900">
+                Day Cost: ₹180
+              </span>
+            </div>
+
+            <div id="day-schedule-list" class="space-y-3"></div>
+          </div>
+
+          <!-- Route & Cost Breakdown Sidebar -->
+          <div class="bg-sandstone-50 rounded-2xl border border-sandstone-200 p-5 flex flex-col justify-between space-y-6">
+            <div>
+              <h4 data-i18n="routeNotesTitle" class="font-serif font-bold text-base text-sandstone-900">Route & Budget Notes</h4>
+              <div id="day-logistics-box" class="mt-3 space-y-3"></div>
+            </div>
+
+            <div class="pt-4 border-t border-sandstone-200 space-y-2">
+              <button onclick="copyPlanText()" data-i18n="btnCopyPlan" class="w-full py-2.5 px-4 rounded-xl bg-sandstone-900 hover:bg-sandstone-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                Copy 3-Day Itinerary
+              </button>
+              <button onclick="clearCurrentDay()" data-i18n="btnClearDay" class="w-full py-2 px-4 rounded-xl bg-white hover:bg-red-50 text-sandstone-800 hover:text-red-700 border border-sandstone-200 text-xs font-semibold transition cursor-pointer">
+                Clear This Day
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Crediting Kartik Gogi / GFG College -->
+  <footer id="footer-section" class="bg-sandstone-900 text-sandstone-200 border-t border-sandstone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <span class="font-serif font-bold text-lg text-white">Deccan Trails</span>
+        <p data-i18n="footerTagline" class="text-xs text-sandstone-300 mt-1">
+          Smart Local Tourism & Business Portal — Bagalkot, Badami, Pattadakal, Mahakuta, Kudalasangama & Almatti.
+        </p>
+        <p class="text-xs font-semibold text-amber-300 mt-2">
+          Developed by Kartik Gogi | GFG College (Department of Computer Applications)
+        </p>
+      </div>
+      <div class="text-xs text-sandstone-300 sm:text-right space-y-1">
+        <p>Regional Tourist Help Desk: +91 8357 220 148</p>
+        <p>Contact: tourismdesk@deccantrails.in</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: Place / Business Details & Booking Inquiry -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sandstone-900/75 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden border border-sandstone-200 my-auto">
+      <div class="relative h-56 sm:h-64 bg-sandstone-900">
+        <img id="modal-banner-img" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-sandstone-900/90 via-sandstone-900/30 to-transparent"></div>
+        <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white text-sandstone-900 font-bold flex items-center justify-center cursor-pointer">✕</button>
+        <div class="absolute bottom-4 left-6 right-6 text-white">
+          <span id="modal-cat-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-terracotta-600 text-xs font-semibold mb-1.5">Category</span>
+          <h3 id="modal-name" class="font-serif font-bold text-2xl">Place Name</h3>
+          <p id="modal-loc" class="text-xs text-sandstone-200 mt-0.5">Location</p>
+        </div>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 md:grid-cols-5 gap-6">
+        <div class="md:col-span-3 space-y-4">
+          <div class="text-xs font-semibold text-sandstone-800">
+            <span class="px-2.5 py-1 rounded-lg bg-sandstone-100 border border-sandstone-200">Timings: <strong id="modal-timings">06:00 AM - 06:00 PM</strong></span>
+          </div>
+          <p id="modal-desc" class="text-sm text-sandstone-800 leading-relaxed"></p>
+          <ul id="modal-notes" class="space-y-1.5 text-xs sm:text-sm text-sandstone-900"></ul>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button id="modal-plan-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-forest-600 hover:bg-forest-700 text-white text-xs sm:text-sm font-semibold cursor-pointer">
+              + Add to Itinerary
+            </button>
+            <button id="modal-change-photo-btn" class="py-2.5 px-4 rounded-xl bg-sandstone-100 hover:bg-sandstone-200 text-sandstone-900 text-xs font-semibold cursor-pointer">
+              Change Photo
+            </button>
+          </div>
+        </div>
+
+        <!-- Inquiry Form -->
+        <div class="md:col-span-2 bg-sandstone-50 rounded-xl p-4 border border-sandstone-200">
+          <div class="mb-3">
+            <span data-i18n="modalTariffLabel" class="text-xs text-sandstone-800/75 block">Entry / Meal Estimate</span>
+            <span id="modal-price" class="font-serif font-bold text-2xl text-sandstone-900">₹40</span>
+          </div>
+          <form onsubmit="submitInquiry(event)" class="space-y-3">
+            <div>
+              <label data-i18n="modalNameLabel" class="block text-xs font-semibold text-sandstone-800 mb-1">Visitor Name</label>
+              <input type="text" required placeholder="Kartik Gogi" class="w-full px-3 py-2 rounded-xl border border-sandstone-200 bg-white text-xs focus:outline-none focus:border-terracotta-600" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-semibold text-sandstone-800 mb-1">Date</label>
+                <input id="inquiry-date" type="date" required class="w-full px-2 py-2 rounded-xl border border-sandstone-200 bg-white text-xs focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-sandstone-800 mb-1">Visitors</label>
+                <select id="inquiry-guests" onchange="recalcInquiryTotal()" class="w-full px-2 py-2 rounded-xl border border-sandstone-200 bg-white text-xs focus:outline-none">
+                  <option value="1" selected>1 Person</option>
+                  <option value="2">2 People</option>
+                  <option value="4">4 People</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-sandstone-800 mb-1">Mobile (+91)</label>
+              <input type="tel" required placeholder="+91 98450 12345" class="w-full px-3 py-2 rounded-xl border border-sandstone-200 bg-white text-xs focus:outline-none focus:border-terracotta-600" />
+            </div>
+            <div class="flex items-center justify-between text-xs font-bold text-sandstone-900 pt-1">
+              <span>Total:</span>
+              <span id="inquiry-total" class="text-base font-serif text-terracotta-600">₹40</span>
+            </div>
+            <button type="submit" data-i18n="btnSendInquiry" class="w-full py-2.5 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white text-xs font-semibold cursor-pointer">
+              Send Inquiry
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: List Your Business -->
+  <div id="vendor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sandstone-900/75 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden border border-sandstone-200 my-auto">
+      <div class="bg-forest-800 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-sandstone-300 font-semibold">Bagalkot Business Desk</span>
+          <h3 data-i18n="vendorModalTitle" class="font-serif font-bold text-xl">List Your Local Business</h3>
+        </div>
+        <button onclick="closeVendorModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <form onsubmit="registerNewBusiness(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-sandstone-800 mb-1">Business or Place Name *</label>
+          <input id="biz-name" type="text" required placeholder="e.g., Malaprabha Khanavali" class="w-full px-3.5 py-2 rounded-xl border border-sandstone-200 text-sm focus:outline-none focus:border-terracotta-600" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-sandstone-800 mb-1">Category *</label>
+            <select id="biz-cat" class="w-full px-3 py-2 rounded-xl border border-sandstone-200 text-sm bg-white focus:outline-none">
+              <option value="Local Dining">Local Dining</option>
+              <option value="Stays & Dining">Stays & Dining</option>
+              <option value="Artisans & Shops">Artisans & Shops</option>
+              <option value="Attraction">Attractions & Temples</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sandstone-800 mb-1">Town / Address *</label>
+            <input id="biz-loc" type="text" required placeholder="e.g., Station Road, Badami" class="w-full px-3.5 py-2 rounded-xl border border-sandstone-200 text-sm focus:outline-none focus:border-terracotta-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sandstone-800 mb-1">Price / Entry Fee (₹) *</label>
+            <input id="biz-price" type="number" min="0" required placeholder="120" class="w-full px-3.5 py-2 rounded-xl border border-sandstone-200 text-sm focus:outline-none focus:border-terracotta-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sandstone-800 mb-1">Open Timings *</label>
+            <input id="biz-timings" type="text" required value="07:30 AM - 09:30 PM" class="w-full px-3.5 py-2 rounded-xl border border-sandstone-200 text-sm focus:outline-none focus:border-terracotta-600" />
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-sandstone-50 border border-sandstone-200 space-y-2">
+          <label class="block text-xs font-bold text-sandstone-800">Upload Original Photo (Optional)</label>
+          <input id="biz-photo-file" type="file" accept="image/*" class="block w-full text-xs text-sandstone-800 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-terracotta-600 file:text-white cursor-pointer" />
+          <input id="biz-photo-url" type="url" placeholder="Or paste image URL (https://...)" class="w-full px-3 py-1.5 rounded-xl border border-sandstone-200 bg-white text-xs focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-sandstone-800 mb-1">Description *</label>
+          <textarea id="biz-desc" rows="2" required placeholder="Specialties, meals, or visitor details..." class="w-full px-3.5 py-2 rounded-xl border border-sandstone-200 text-sm focus:outline-none focus:border-terracotta-600"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeVendorModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-sandstone-800 hover:bg-sandstone-100 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white text-xs font-semibold cursor-pointer">Publish Listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Change Card Photo -->
+  <div id="photo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sandstone-900/75">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden border border-sandstone-200">
+      <div class="bg-sandstone-900 text-white px-6 py-4 flex items-center justify-between">
+        <h3 id="photo-modal-title" class="font-serif font-bold text-lg">Change Photo</h3>
+        <button onclick="closePhotoModal()" class="w-8 h-8 rounded-full bg-white/15 text-white flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="h-44 rounded-xl overflow-hidden bg-sandstone-100 border border-sandstone-200">
+          <img id="photo-modal-preview" src="" alt="Preview" class="w-full h-full object-cover" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-sandstone-800 mb-1">Upload Photo from Device</label>
+          <input id="modal-photo-file" type="file" accept="image/*" onchange="previewModalPhotoFile(event)" class="block w-full text-xs text-sandstone-800 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-terracotta-600 file:text-white cursor-pointer" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-sandstone-800 mb-1">Or Paste Image URL</label>
+          <input id="modal-photo-url" type="url" oninput="previewModalPhotoUrl(this.value)" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-sandstone-200 text-xs focus:outline-none" />
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" onclick="resetSinglePhoto()" class="text-xs font-semibold text-sandstone-800/75 hover:text-terracotta-600 cursor-pointer">Reset Default</button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closePhotoModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-sandstone-800 hover:bg-sandstone-100 cursor-pointer">Cancel</button>
+            <button type="button" onclick="saveUpdatedPhoto()" class="px-5 py-2 rounded-xl bg-forest-600 hover:bg-forest-700 text-white text-xs font-semibold cursor-pointer">Save Photo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Brand-new localStorage keys so old cached state never overrides initial load
+    const STORAGE_PLAN_KEY = 'deccan_trails_v3_plan';
+    const STORAGE_PHOTO_KEY = 'deccan_trails_v3_photos';
+    const STORAGE_LANG_KEY = 'deccan_trails_v3_lang';
+
+    // Trilingual Translations (English, Kannada, Hindi)
+    const i18n = {
+      en: {
+        brandSubtitle: 'Bagalkot Heritage & Local Business Portal',
+        navDirectory: 'Directory & Local Biz',
+        navPlanner: '3-Day Circuit Plan',
+        navAbout: 'Help Desk',
+        btnListBiz: 'List Your Business',
+        heroBadge: 'Bagalkot · Badami · Pattadakal · Kudalasangama · Almatti',
+        heroTitle: 'Explore Chalukya Heritage & Local Enterprises Across Bagalkot.',
+        heroSubtitle: 'Plan an affordable ₹500 three-day circuit covering Banashankari, Badami, Shivayogi Mandir, Mahakuta, Pattadakal, Aihole, Kudalasangama, and Almatti Krishna Garden.',
+        searchPlaceholder: 'Search Banashankari, Badami, Mahakuta, Almatti, Mayura Krishna...',
+        btnExplore: 'Explore Circuit',
+        quickLabel: 'Quick stops:',
+        stripBudgetLabel: '3-Day Circuit Estimate',
+        stripRouteLabel: 'Route Coverage',
+        stripWeatherLabel: 'Bagalkot District Desk',
+        btnJumpPlanner: 'View Plan',
+        dirEyebrow: 'Regional Directory',
+        dirHeading: 'Temples, Monuments & Local Businesses',
+        dirSubheading: 'Click "Change Photo" on any card to upload your own original camera photo or paste an image link.',
+        filterPlaceholder: 'Filter by name or town...',
+        catAll: 'All Listings',
+        catAttraction: 'Attractions & Temples',
+        catDining: 'Local Dining',
+        catStays: 'Stays & Dining',
+        catArtisans: 'Artisans & Shops',
+        plannerEyebrow: '3-Day Budget Circuit',
+        plannerHeading: 'Bagalkot & Badami 3-Day Itinerary',
+        plannerSubheading: 'Pre-scheduled across Day 1, Day 2, and Day 3 with a total estimated budget of ₹500.',
+        labelTotalStops: 'Total Stops',
+        labelTotalCost: '3-Day Est. Cost',
+        btnResetCircuit: 'Reset Default Circuit',
+        routeNotesTitle: 'Route & Budget Notes',
+        btnCopyPlan: 'Copy 3-Day Itinerary',
+        btnClearDay: 'Clear This Day',
+        footerTagline: 'Smart Local Tourism & Business Portal — Bagalkot, Badami, Pattadakal, Mahakuta, Kudalasangama & Almatti.',
+        btnDetails: 'Details & Inquiry',
+        btnChangePhoto: 'Change Photo',
+        modalTariffLabel: 'Entry / Meal Estimate',
+        modalNameLabel: 'Visitor Name',
+        btnSendInquiry: 'Send Inquiry',
+        vendorModalTitle: 'List Your Local Business'
+      },
+      kn: {
+        brandSubtitle: 'ಬಾಗಲಕೋಟೆ ಪರಂಪರೆ ಮತ್ತು ಸ್ಥಳೀಯ ವ್ಯಾಪಾರ ಪೋರ್ಟಲ್',
+        navDirectory: 'ಸ್ಥಳಗಳು ಮತ್ತು ಸ್ಥಳೀಯ ವ್ಯಾಪಾರ',
+        navPlanner: '3-ದಿನದ ಪ್ರವಾಸ ಯೋಜನೆ',
+        navAbout: 'ಸಹಾಯ ಕೇಂದ್ರ',
+        btnListBiz: 'ನಿಮ್ಮ ವ್ಯಾಪಾರ ಸೇರಿಸಿ',
+        heroBadge: 'ಬಾಗಲಕೋಟೆ · ಬಾದಾಮಿ · ಪಟ್ಟದಕಲ್ಲು · ಕೂಡಲಸಂಗಮ · ಆಲಮಟ್ಟಿ',
+        heroTitle: 'ಬಾಗಲಕೋಟೆಯ ಚಾಲುಕ್ಯ ಪರಂಪರೆ ಮತ್ತು ಸ್ಥಳೀಯ ಉದ್ಯಮಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.',
+        heroSubtitle: 'ಬನಶಂಕರಿ, ಬಾದಾಮಿ, ಶಿವಯೋಗಿ ಮಂದಿರ, ಮಹಾಕೂಟ, ಪಟ್ಟದಕಲ್ಲು, ಐಹೊಳೆ, ಕೂಡಲಸಂಗಮ ಮತ್ತು ಆಲಮಟ್ಟಿ ಕೃಷ್ಣ ಉದ್ಯಾನವನವನ್ನು ₹500 ಬಜೆಟ್‌ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ.',
+        searchPlaceholder: 'ಬನಶಂಕರಿ, ಬಾದಾಮಿ, ಮಹಾಕೂಟ, ಆಲಮಟ್ಟಿ ಹುಡುಕಿ...',
+        btnExplore: 'ಪ್ರವಾಸ ವೀಕ್ಷಿಸಿ',
+        quickLabel: 'ಪ್ರಮುಖ ಸ್ಥಳಗಳು:',
+        stripBudgetLabel: '3-ದಿನದ ಅಂದಾಜು ವೆಚ್ಚ',
+        stripRouteLabel: 'ಪ್ರವಾಸ ಮಾರ್ಗ',
+        stripWeatherLabel: 'ಬಾಗಲಕೋಟೆ ಪ್ರವಾಸಿ ಕೇಂದ್ರ',
+        btnJumpPlanner: 'ಯೋಜನೆ ನೋಡಿ',
+        dirEyebrow: 'ಪ್ರಾದೇಶಿಕ ಕೈಪಿಡಿ',
+        dirHeading: 'ದೇವಾಲಯಗಳು, ಸ್ಮಾರಕಗಳು ಮತ್ತು ಸ್ಥಳೀಯ ಹೋಟೆಲ್‌ಗಳು',
+        dirSubheading: 'ನಿಮ್ಮ ಸ್ವಂತ ಫೋಟೋ ಸೇರಿಸಲು ಯಾವುದೇ ಕಾರ್ಡ್‌ನಲ್ಲಿ "ಫೋಟೋ ಬದಲಾಯಿಸಿ" ಕ್ಲಿಕ್ ಮಾಡಿ.',
+        filterPlaceholder: 'ಹೆಸರು ಅಥವಾ ಊರಿನ ಮೂಲಕ ಹುಡುಕಿ...',
+        catAll: 'ಎಲ್ಲಾ ಪಟ್ಟಿಗಳು',
+        catAttraction: 'ದೇವಾಲಯ ಮತ್ತು ಸ್ಮಾರಕಗಳು',
+        catDining: 'ಸ್ಥಳೀಯ ಭೋಜನ',
+        catStays: 'ವಸತಿ ಮತ್ತು ಭೋಜನ',
+        catArtisans: 'ಕೈಮಗ್ಗ ಮತ್ತು ಅಂಗಡಿಗಳು',
+        plannerEyebrow: '3-ದಿನದ ಬಜೆಟ್ ಪ್ರವಾಸ',
+        plannerHeading: 'ಬಾಗಲಕೋಟೆ ಮತ್ತು ಬಾದಾಮಿ 3-ದಿನದ ವೇಳಾಪಟ್ಟಿ',
+        plannerSubheading: 'ದಿನ 1, ದಿನ 2, ಮತ್ತು ದಿನ 3 ರ ಒಟ್ಟು ಅಂದಾಜು ವೆಚ್ಚ ₹500 ಆಗಿದೆ.',
+        labelTotalStops: 'ಒಟ್ಟು ಸ್ಥಳಗಳು',
+        labelTotalCost: '3-ದಿನದ ಅಂದಾಜು ವೆಚ್ಚ',
+        btnResetCircuit: 'ಮೂಲ ವೇಳಾಪಟ್ಟಿ ಮರುಹೊಂದಿಸಿ',
+        routeNotesTitle: 'ಮಾರ್ಗ ಮತ್ತು ವೆಚ್ಚದ ವಿವರ',
+        btnCopyPlan: 'ವೇಳಾಪಟ್ಟಿ ನಕಲಿಸಿ',
+        btnClearDay: 'ಈ ದಿನವನ್ನು ತೆರವುಗೊಳಿಸಿ',
+        footerTagline: 'ಸ್ಮಾರ್ಟ್ ಸ್ಥಳೀಯ ಪ್ರವಾಸೋದ್ಯಮ ಪೋರ್ಟಲ್ — ಬಾಗಲಕೋಟೆ, ಬಾದಾಮಿ, ಪಟ್ಟದಕಲ್ಲು, ಮಹಾಕೂಟ, ಕೂಡಲಸಂಗಮ ಮತ್ತು ಆಲಮಟ್ಟಿ.',
+        btnDetails: 'ವಿವರ ಮತ್ತು ವಿಚಾರಣೆ',
+        btnChangePhoto: 'ಫೋಟೋ ಬದಲಾಯಿಸಿ',
+        modalTariffLabel: 'ಪ್ರವೇಶ / ಊಟದ ಅಂದಾಜು',
+        modalNameLabel: 'ಪ್ರವಾಸಿಗರ ಹೆಸರು',
+        btnSendInquiry: 'ವಿಚಾರಣೆ ಕಳುಹಿಸಿ',
+        vendorModalTitle: 'ಸ್ಥಳೀಯ ವ್ಯಾಪಾರ ನೋಂದಾಯಿಸಿ'
+      },
+      hi: {
+        brandSubtitle: 'बागलकोट विरासत एवं स्थानीय व्यवसाय पोर्टल',
+        navDirectory: 'प्रमुख स्थल एवं व्यवसाय',
+        navPlanner: '3-दिवसीय यात्रा योजना',
+        navAbout: 'सहायता केंद्र',
+        btnListBiz: 'अपना व्यवसाय जोड़ें',
+        heroBadge: 'बागलकोट · बादामी · पट्टदकल · कुडलसंगम · अलमट्टी',
+        heroTitle: 'बागलकोट की चालुक्य विरासत और स्थानीय व्यवसायों की खोज करें।',
+        heroSubtitle: 'बनशंकरी, बादामी, शिवयोगी मंदिर, महाकूट, पट्टदकल, ऐहोल, कुडलसंगम और अलमट्टी कृष्णा गार्डन की ₹500 बजट यात्रा की योजना बनाएं।',
+        searchPlaceholder: 'बनशंकरी, बादामी, महाकूट, अलमट्टी खोजें...',
+        btnExplore: 'यात्रा देखें',
+        quickLabel: 'प्रमुख स्थल:',
+        stripBudgetLabel: '3-दिन का अनुमानित खर्च',
+        stripRouteLabel: 'यात्रा मार्ग',
+        stripWeatherLabel: 'बागलकोट पर्यटन डेस्क',
+        btnJumpPlanner: 'योजना देखें',
+        dirEyebrow: 'क्षेत्रीय निर्देशिका',
+        dirHeading: 'मंदिर, स्मारक और स्थानीय व्यवसाय',
+        dirSubheading: 'अपनी मूल तस्वीर अपलोड करने के लिए किसी भी कार्ड पर "फोटो बदलें" पर क्लिक करें।',
+        filterPlaceholder: 'नाम या शहर से खोजें...',
+        catAll: 'सभी सूची',
+        catAttraction: 'मंदिर एवं स्मारक',
+        catDining: 'स्थानीय भोजन',
+        catStays: 'ठहरना एवं भोजन',
+        catArtisans: 'हथकरघा एवं दुकानें',
+        plannerEyebrow: '3-दिवसीय बजट यात्रा',
+        plannerHeading: 'बागलकोट और बादामी 3-दिवसीय कार्यक्रम',
+        plannerSubheading: 'दिन 1, दिन 2 और दिन 3 के लिए कुल अनुमानित खर्च ₹500 है।',
+        labelTotalStops: 'कुल स्थल',
+        labelTotalCost: '3-दिन का खर्च',
+        btnResetCircuit: 'डिफ़ॉल्ट यात्रा रीसेट करें',
+        routeNotesTitle: 'मार्ग और बजट विवरण',
+        btnCopyPlan: 'यात्रा योजना कॉपी करें',
+        btnClearDay: 'यह दिन साफ़ करें',
+        footerTagline: 'स्मार्ट स्थानीय पर्यटन एवं व्यवसाय पोर्टल — बागलकोट, बादामी, पट्टदकल, महाकूट, कुडलसंगम और अलमट्टी।',
+        btnDetails: 'विवरण एवं पूछताछ',
+        btnChangePhoto: 'फोटो बदलें',
+        modalTariffLabel: 'प्रवेश / भोजन अनुमान',
+        modalNameLabel: 'आगंतुक का नाम',
+        btnSendInquiry: 'पूछताछ भेजें',
+        vendorModalTitle: 'स्थानीय व्यवसाय पंजीकृत करें'
+      }
+    };
+
+    // Exact 11 Regional Listings with ₹500 3-Day Budget Calibration
+    const placesData = [
+      {
+        id: 'banashankari-temple',
+        name: 'Banashankari Amma Temple',
+        category: 'Attraction',
+        location: 'Cholachagudda, Badami',
+        timings: '06:00 AM - 08:30 PM',
+        price: 0,
+        priceLabel: 'Free Darshan',
+        defaultSlot: '07:15 AM',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Banashankari_temple_pond,_Badami.jpg?width=900',
+        fallbackImage: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=900&q=80',
+        description: 'Historic 7th-century temple dedicated to Goddess Shakambhari beside the stepped Haridra Tirtha tank, 5 km from Badami.',
+        notes: [
+          'Free Darshan (06:00 AM - 08:30 PM)',
+          'Located 5 km south of Badami town with frequent local autos and buses',
+          'Ideal first morning stop before visiting Badami Cave Temples'
+        ]
+      },
+      {
+        id: 'badami-caves',
+        name: 'Badami Cave Temples',
+        category: 'Attraction',
+        location: 'Badami',
+        timings: '06:00 AM - 06:00 PM',
+        price: 40,
+        priceLabel: 'ASI Entry',
+        defaultSlot: '09:00 AM',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Badami_cave_temples_view.jpg?width=900',
+        fallbackImage: 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=900&q=80',
+        description: 'Four 6th-century rock-cut sandstone caves carved into the red cliffs overlooking Agastya Lake and Bhutanatha Temple.',
+        notes: [
+          'ASI Entry Fee: ₹40 per Indian visitor',
+          'Open 06:00 AM - 06:00 PM daily',
+          'Morning light illuminates the Nataraja and Trivikrama carvings clearly'
+        ]
+      },
+      {
+        id: 'krishna-heritage-hotel',
+        name: 'Krishna Heritage Hotel',
+        category: 'Local Dining',
+        location: 'Station Road, Badami',
+        timings: '07:30 AM - 10:30 PM',
+        price: 140,
+        priceLabel: 'North Karnataka Thali',
+        defaultSlot: '12:30 PM',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Jolada_rotti_uta.jpg?width=900',
+        fallbackImage: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80',
+        description: 'Authentic North Karnataka family restaurant on Station Road serving traditional Jolada Rotti Thali, Ennegayi, and buttermilk.',
+        notes: [
+          'Full North Karnataka Thali: ₹140 per person',
+          'Open 07:30 AM - 10:30 PM',
+          'Convenient lunch stop 5 minutes from Badami Cave Temples'
+        ]
+      },
+      {
+        id: 'shivayogi-mandir',
+        name: 'Srimadvirashaiva Shivayogi Mandir',
+        category: 'Attraction',
+        location: 'Govanki, Badami Taluk',
+        timings: '06:00 AM - 08:00 PM',
+        price: 0,
+        priceLabel: 'Free Entry',
+        defaultSlot: '08:00 AM',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bhutanatha_group_of_temples,_Badami.jpg?width=900',
+        fallbackImage: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80',
+        description: 'Serene spiritual and educational institution founded by Sri Hangal Kumaraswamiji on the banks of the Malaprabha River.',
+        notes: [
+          'Free Entry (Open 06:00 AM - 08:00 PM)',
+          'Scheduled at 08:00 AM on Day 2 before proceeding to Mahakuta',
+          'Peaceful riverfront campus surrounded by lush greenery'
+        ]
+      },
+      {
+        id: 'mahakuta-temple',
+        name: 'Mahakuta Group of Temples',
+        category: 'Attraction',
+        location: 'Mahakuta, Badami',
+        timings: '06:00 AM - 07:00 PM',
+        price: 0,
+        priceLabel: 'Free Entry',
+        defaultSlot: '09:45 AM',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mahakuta_group_of_temples.jpg?width=900',
+        fallbackImage: 'https://images.unsplash.com/photo-1609766857041-ed402ea8069a?auto=format&fit=crop&w=900&q=80',
+        description: '6th-century Chalukyan Shaivite temple complex nestled in a shaded forest valley around the natural Vishnu Pushkarni spring tank.',
+        notes: [
+          'Free Entry (Open 06:00 AM - 07:00 PM)',
+          'Features both Dravidian and Nagara style stone shrines',
+          'Located 14 km east of Badami on the route toward Pattadakal'
+        ]
+      },
+      {
+        id: 'pattadakal-monuments',
+        name: 'Pattadakal Group of Monuments',
+        category: 'Attraction',
+        location: 'Pattadakal',
+        timings: '06:00 AM - 06:00 PM',
+        price: 40,
+        priceLabel: 'ASI Entry',
+        defaultSlot: '11:30 AM',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Virupaksha_temple_at_Pattadakal.jpg?width=900',
+        fallbackImage: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=900&q=80',
+        description: 'UNESCO World Heritage complex along the Malaprabha River showcasing royal Chalukyan coronation temples led by Virupaksha Temple.',
+        notes: [
+          'ASI Entry Fee: ₹40 per Indian visitor',
+          'Open 06:00 AM - 06:00 PM',
+          '22 km from Badami along the Malaprabha valley heritage road'
+        ]
+      },
+      {
+        id: 'aihole-durga',
+        name: 'Aihole Durga Temple & Museum',
+        category: 'Attraction',
+        location: 'Aihole',
+        timings: '06:00 AM - 06:00 PM',
+        price: 40,
+        priceLabel: 'ASI Entry',
+        defaultSlot: '02:15 PM',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Durga_Temple,_Aihole.jpg?width=900',
+        fallbackImage: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=900&q=80',
+        description: 'Cradle of Indian Temple Architecture featuring the apsidal pillared Durga Temple, Lad Khan Temple, and ASI Archaeological Museum.',
+        notes: [
+          'ASI Entry Fee: ₹40 (covers Durga Temple complex & Museum)',
+          'Open 06:00 AM - 06:00 PM',
+          '13 km onward from Pattadakal'
+        ]
+      },
+      {
+        id: 'kudalasangama',
+        name: 'Kudalasangama & Aikya Mantapa',
+        category: 'Attraction',
+        location: 'Hungund Taluk',
+        timings: '06:00 AM - 08:00 PM',
+        price: 0,
+        priceLabel: 'Free Entry',
+        defaultSlot: '09:30 AM',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kudalasangama.jpg?width=900',
+        fallbackImage: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=900&q=80',
+        description: 'Sacred confluence of the Krishna and Malaprabha rivers housing the Chalukyan Sangameshwara Temple and Basavanna’s Aikya Mantapa.',
+        notes: [
+          'Free Entry (Open 06:00 AM - 08:00 PM)',
+          'Morning visit on Day 3 before heading to Almatti Dam',
+          'Includes riverside ghats and Basava International Centre'
+        ]
+      },
+      {
+        id: 'almatti-krishna-garden',
+        name: 'Almatti Krishna Garden',
+        category: 'Attraction',
+        location: 'Lal Bahadur Shastri Dam, Almatti',
+        timings: '09:00 AM - 08:30 PM',
+        price: 20,
+        priceLabel: 'Garden Entry',
+        defaultSlot: '02:00 PM',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Almatti_Dam.jpg?width=900',
+        fallbackImage: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80',
+        description: 'Terraced gardens, rock waterfalls, and panoramic viewpoints beside the Lal Bahadur Shastri Dam across the Krishna River.',
+        notes: [
+          'Garden Entry Fee: ₹20 per person',
+          'Open 09:00 AM - 08:30 PM (Scheduled at 02:00 PM on Day 3)',
+          'Features Mughal Garden, Rock Garden, and dam reservoir viewpoints'
+        ]
+      },
+      {
+        id: 'mayura-krishna-hotel',
+        name: 'Hotel Mayura Krishna',
+        category: 'Stays & Dining',
+        location: 'Almatti Dam Road, Almatti',
+        timings: '07:00 AM - 10:30 PM',
+        price: 220,
+        priceLabel: 'Lunch & Refreshments',
+        defaultSlot: '04:00 PM',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Badami_fort_and_Agastya_lake.jpg?width=900',
+        fallbackImage: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80',
+        description: 'Well-known hospitality stop near Almatti Dam offering South & North Karnataka meals, evening snacks, and comfortable rooms.',
+        notes: [
+          'Lunch & Refreshments Estimate: ₹220 per person',
+          'Open 07:00 AM - 10:30 PM',
+          'Walking distance from Almatti Krishna Garden entrance'
+        ]
+      },
+      {
+        id: 'ilkal-weavers',
+        name: 'Ilkal Handloom Weavers Co-op',
+        category: 'Artisans & Shops',
+        location: 'Ilkal',
+        timings: '09:30 AM - 08:00 PM',
+        price: 0,
+        priceLabel: 'Direct Showroom',
+        defaultSlot: '03:30 PM',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ilkal_Saree.jpg?width=900',
+        fallbackImage: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80',
+        description: 'GI-tagged handloom cooperative showroom featuring authentic Tope Teni weave Ilkal sarees and traditional Kasuti embroidery.',
+        notes: [
+          'Free showroom entry; direct weaver cooperative pricing',
+          'Open 09:30 AM - 08:00 PM',
+          'Convenient stop along NH-50 between Aihole and Kudalasangama'
+        ]
+      }
+    ];
+
+    // Default 3-Day Itinerary totaling ₹500 (40 + 140 + 40 + 40 + 20 + 220 = ₹500)
+    function getDefaultCircuit() {
+      return [
+        {
+          dayNumber: 1,
+          subtitle: 'Banashankari Temple, Badami Cave Temples & Krishna Heritage Hotel',
+          routeNote: 'Badami Local Circuit (~10 km total). Day 1 Cost: ₹0 + ₹40 + ₹140 = ₹180.',
+          items: [
+            { ...placesData.find(p => p.id === 'banashankari-temple'), slotTime: '07:15 AM' },
+            { ...placesData.find(p => p.id === 'badami-caves'), slotTime: '09:00 AM' },
+            { ...placesData.find(p => p.id === 'krishna-heritage-hotel'), slotTime: '12:30 PM' }
+          ]
+        },
+        {
+          dayNumber: 2,
+          subtitle: 'Shivayogi Mandir (08:00 AM), Mahakuta, Pattadakal & Aihole',
+          routeNote: 'Shivayogi Mandir → Mahakuta → Pattadakal → Aihole. Day 2 Cost: ₹0 + ₹0 + ₹40 + ₹40 = ₹80.',
+          items: [
+            { ...placesData.find(p => p.id === 'shivayogi-mandir'), slotTime: '08:00 AM' },
+            { ...placesData.find(p => p.id === 'mahakuta-temple'), slotTime: '09:45 AM' },
+            { ...placesData.find(p => p.id === 'pattadakal-monuments'), slotTime: '11:30 AM' },
+            { ...placesData.find(p => p.id === 'aihole-durga'), slotTime: '02:15 PM' }
+          ]
+        },
+        {
+          dayNumber: 3,
+          subtitle: 'Kudalasangama, Almatti Krishna Garden (02:00 PM) & Hotel Mayura Krishna',
+          routeNote: 'Kudalasangama → Almatti Dam & Hotel Mayura Krishna. Day 3 Cost: ₹0 + ₹20 + ₹220 = ₹240.',
+          items: [
+            { ...placesData.find(p => p.id === 'kudalasangama'), slotTime: '09:30 AM' },
+            { ...placesData.find(p => p.id === 'almatti-krishna-garden'), slotTime: '02:00 PM' },
+            { ...placesData.find(p => p.id === 'mayura-krishna-hotel'), slotTime: '04:00 PM' }
+          ]
+        }
+      ];
+    }
+
+    // State
+    let listings = [...placesData];
+    let customPhotoMap = {};
+    let selectedCategory = 'All';
+    let keywordQuery = '';
+    let sortOrder = 'recommended';
+    let activeDayIdx = 0;
+    let circuitDays = [];
+    let currentLang = 'en';
+    let currentModalPlace = null;
+    let editingPhotoPlaceId = null;
+    let pendingPhotoDataUrl = '';
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const dateInput = document.getElementById('inquiry-date');
+      if (dateInput) dateInput.value = tomorrow.toISOString().split('T')[0];
+
+      try {
+        const savedPhotos = localStorage.getItem(STORAGE_PHOTO_KEY);
+        if (savedPhotos) customPhotoMap = JSON.parse(savedPhotos);
+      } catch (e) {
+        customPhotoMap = {};
+      }
+
+      try {
+        const savedPlan = localStorage.getItem(STORAGE_PLAN_KEY);
+        if (savedPlan) {
+          const parsed = JSON.parse(savedPlan);
+          circuitDays = Array.isArray(parsed) && parsed.length > 0 ? parsed : getDefaultCircuit();
+        } else {
+          circuitDays = getDefaultCircuit();
+          localStorage.setItem(STORAGE_PLAN_KEY, JSON.stringify(circuitDays));
+        }
+      } catch (e) {
+        circuitDays = getDefaultCircuit();
+      }
+
+      try {
+        const savedLang = localStorage.getItem(STORAGE_LANG_KEY);
+        if (savedLang && i18n[savedLang]) currentLang = savedLang;
+      } catch (e) {}
+
+      applyLanguage(currentLang);
+      renderListings();
+      renderPlanner();
+    });
+
+    // Language Switcher
+    function setLanguage(lang) {
+      if (!i18n[lang]) return;
+      currentLang = lang;
+      try {
+        localStorage.setItem(STORAGE_LANG_KEY, lang);
+      } catch (e) {}
+      applyLanguage(lang);
+      renderListings();
+      renderPlanner();
+    }
+
+    function applyLanguage(lang) {
+      const dict = i18n[lang] || i18n.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.setAttribute('placeholder', dict[key]);
+      });
+
+      ['en', 'kn', 'hi'].forEach(code => {
+        const btn = document.getElementById('lang-' + code);
+        if (!btn) return;
+        if (code === lang) {
+          btn.className = 'lang-btn px-2.5 py-1.5 rounded-lg bg-sandstone-900 text-white cursor-pointer';
+        } else {
+          btn.className = 'lang-btn px-2.5 py-1.5 rounded-lg text-sandstone-800 hover:bg-sandstone-100 cursor-pointer';
+        }
+      });
+    }
+
+    function savePlanToStorage() {
+      try {
+        localStorage.setItem(STORAGE_PLAN_KEY, JSON.stringify(circuitDays));
+      } catch (e) {}
+    }
+
+    function saveCustomPhotosToStorage() {
+      try {
+        localStorage.setItem(STORAGE_PHOTO_KEY, JSON.stringify(customPhotoMap));
+      } catch (e) {
+        notify('Photo applied for this session.', 'info');
+      }
+    }
+
+    function getActivePhoto(item) {
+      return customPhotoMap[item.id] || item.image;
+    }
+
+    // Search & Filters
+    function syncSearch(val) {
+      keywordQuery = val.trim().toLowerCase();
+      document.getElementById('hero-search').value = val;
+      document.getElementById('dir-search').value = val;
+      renderListings();
+    }
+
+    function quickLookup(term) {
+      syncSearch(term);
+      document.getElementById('directory-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterByCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-sandstone-900 text-white cursor-pointer';
+        } else {
+          btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-white border border-sandstone-200 text-sandstone-800 hover:border-terracotta-600 cursor-pointer';
+        }
+      });
+      renderListings();
+    }
+
+    function changeSort(val) {
+      sortOrder = val;
+      renderListings();
+    }
+
+    function resetAllFilters() {
+      selectedCategory = 'All';
+      keywordQuery = '';
+      sortOrder = 'recommended';
+      document.getElementById('hero-search').value = '';
+      document.getElementById('dir-search').value = '';
+      document.getElementById('dir-sort').value = 'recommended';
+      filterByCategory('All');
+    }
+
+    // Render Directory Cards
+    function renderListings() {
+      const grid = document.getElementById('places-grid');
+      const emptyBox = document.getElementById('no-results-box');
+      const countText = document.getElementById('listing-count-text');
+      const clearBtn = document.getElementById('clear-filter-btn');
+      const resetPhotosBtn = document.getElementById('reset-custom-photos-btn');
+      const dict = i18n[currentLang] || i18n.en;
+
+      let filtered = listings.filter(item => {
+        const catOk = selectedCategory === 'All' || item.category === selectedCategory;
+        const textOk =
+          !keywordQuery ||
+          item.name.toLowerCase().includes(keywordQuery) ||
+          item.location.toLowerCase().includes(keywordQuery) ||
+          item.category.toLowerCase().includes(keywordQuery) ||
+          item.description.toLowerCase().includes(keywordQuery);
+        return catOk && textOk;
+      });
+
+      if (sortOrder === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortOrder === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+
+      clearBtn.classList.toggle('hidden', selectedCategory === 'All' && keywordQuery === '');
+      resetPhotosBtn.classList.toggle('hidden', Object.keys(customPhotoMap).length === 0);
+      countText.textContent = `Showing ${filtered.length} regional ${filtered.length === 1 ? 'listing' : 'listings'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      const currentDayItems = circuitDays[activeDayIdx]?.items || [];
+
+      grid.innerHTML = filtered.map(item => {
+        const addedToActiveDay = currentDayItems.some(d => d.id === item.id);
+        const priceDisplay = item.price === 0 ? `₹0 (${item.priceLabel})` : `₹${item.price} (${item.priceLabel})`;
+        const photoSrc = getActivePhoto(item);
+
+        return `
+          <article class="bg-white rounded-2xl border border-sandstone-200 overflow-hidden flex flex-col">
+            <div class="relative h-48 overflow-hidden bg-sandstone-200 cursor-pointer" onclick="openDetailModal('${item.id}')">
+              <img
+                src="${photoSrc}"
+                onerror="this.onerror=null; this.src='${item.fallbackImage}';"
+                alt="${item.name}"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-sandstone-900/65 via-transparent to-sandstone-900/15"></div>
+
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-sandstone-900/85 text-white text-[11px] font-semibold">
+                ${item.category}
+              </span>
+
+              <button
+                onclick="event.stopPropagation(); openPhotoModal('${item.id}')"
+                class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/95 hover:bg-white text-sandstone-900 text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5 text-terracotta-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
+                </svg>
+                <span>${dict.btnChangePhoto}</span>
+              </button>
+
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-white/95 text-sandstone-900 text-xs font-bold">
+                  ${priceDisplay}
+                </span>
+              </div>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-xs text-sandstone-800/75 mb-1">
+                  ${item.location} · Open ${item.timings}
+                </div>
+                <h3 onclick="openDetailModal('${item.id}')" class="font-serif font-bold text-lg text-sandstone-900 hover:text-terracotta-600 cursor-pointer leading-snug">
+                  ${item.name}
+                </h3>
+                <p class="text-xs text-sandstone-800/85 leading-relaxed mt-2">
+                  ${item.description}
+                </p>
+              </div>
+
+              <div class="pt-4 mt-4 border-t border-sandstone-100 flex items-center justify-between gap-2">
+                <button onclick="openDetailModal('${item.id}')" class="px-3.5 py-2 rounded-xl bg-sandstone-100 hover:bg-sandstone-200 text-sandstone-900 text-xs font-semibold cursor-pointer">
+                  ${dict.btnDetails}
+                </button>
+                <button
+                  onclick="toggleDayStop('${item.id}')"
+                  class="px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer ${
+                    addedToActiveDay
+                      ? 'bg-forest-600 text-white hover:bg-forest-700'
+                      : 'bg-terracotta-600 text-white hover:bg-terracotta-700'
+                  }"
+                >
+                  ${addedToActiveDay ? '✓ Day ' + (activeDayIdx + 1) : '+ Day ' + (activeDayIdx + 1)}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Photo Replacement Modal
+    function openPhotoModal(placeId) {
+      const place = listings.find(p => p.id === placeId);
+      if (!place) return;
+      editingPhotoPlaceId = placeId;
+      pendingPhotoDataUrl = getActivePhoto(place);
+
+      document.getElementById('photo-modal-title').textContent = place.name;
+      const preview = document.getElementById('photo-modal-preview');
+      preview.src = pendingPhotoDataUrl;
+      preview.onerror = function() {
+        this.onerror = null;
+        this.src = place.fallbackImage;
+      };
+      document.getElementById('modal-photo-file').value = '';
+      document.getElementById('modal-photo-url').value =
+        customPhotoMap[placeId] && !customPhotoMap[placeId].startsWith('data:') ? customPhotoMap[placeId] : '';
+
+      const modal = document.getElementById('photo-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePhotoModal() {
+      const modal = document.getElementById('photo-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      editingPhotoPlaceId = null;
+    }
+
+    function previewModalPhotoFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        pendingPhotoDataUrl = e.target.result;
+        document.getElementById('photo-modal-preview').src = pendingPhotoDataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewModalPhotoUrl(url) {
+      const trimmed = url.trim();
+      if (!trimmed) return;
+      pendingPhotoDataUrl = trimmed;
+      document.getElementById('photo-modal-preview').src = pendingPhotoDataUrl;
+    }
+
+    function saveUpdatedPhoto() {
+      if (!editingPhotoPlaceId || !pendingPhotoDataUrl) return;
+      customPhotoMap[editingPhotoPlaceId] = pendingPhotoDataUrl;
+      saveCustomPhotosToStorage();
+      renderListings();
+      renderPlanner();
+      closePhotoModal();
+      notify('Updated with your original photo.');
+    }
+
+    function resetSinglePhoto() {
+      if (!editingPhotoPlaceId) return;
+      delete customPhotoMap[editingPhotoPlaceId];
+      saveCustomPhotosToStorage();
+      renderListings();
+      renderPlanner();
+      closePhotoModal();
+      notify('Restored default photo.', 'info');
+    }
+
+    function resetCustomPhotos() {
+      customPhotoMap = {};
+      saveCustomPhotosToStorage();
+      renderListings();
+      renderPlanner();
+      notify('Restored all default photos.', 'info');
+    }
+
+    // Detail & Inquiry Modal
+    function openDetailModal(id) {
+      const item = listings.find(p => p.id === id);
+      if (!item) return;
+      currentModalPlace = item;
+
+      const banner = document.getElementById('modal-banner-img');
+      banner.src = getActivePhoto(item);
+      banner.onerror = function() {
+        this.onerror = null;
+        this.src = item.fallbackImage;
+      };
+
+      document.getElementById('modal-cat-badge').textContent = item.category;
+      document.getElementById('modal-name').textContent = item.name;
+      document.getElementById('modal-loc').textContent = item.location;
+      document.getElementById('modal-timings').textContent = item.timings;
+      document.getElementById('modal-desc').textContent = item.description;
+      document.getElementById('modal-price').textContent = item.price === 0 ? `₹0 (${item.priceLabel})` : `₹${item.price} (${item.priceLabel})`;
+
+      document.getElementById('modal-notes').innerHTML = (item.notes || []).map(n => `
+        <li class="flex items-start gap-2">
+          <span class="text-terracotta-600 font-bold">•</span>
+          <span>${n}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('modal-plan-btn').onclick = () => {
+        toggleDayStop(item.id);
+        closeDetailModal();
+      };
+
+      document.getElementById('modal-change-photo-btn').onclick = () => {
+        closeDetailModal();
+        openPhotoModal(item.id);
+      };
+
+      recalcInquiryTotal();
+
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function recalcInquiryTotal() {
+      if (!currentModalPlace) return;
+      const count = parseInt(document.getElementById('inquiry-guests').value || '1', 10);
+      const total = currentModalPlace.price * count;
+      document.getElementById('inquiry-total').textContent = `₹${total}`;
+    }
+
+    function submitInquiry(e) {
+      e.preventDefault();
+      if (!currentModalPlace) return;
+      notify(`Inquiry sent to ${currentModalPlace.name}.`);
+      e.target.reset();
+      closeDetailModal();
+    }
+
+    // 3-Day Circuit Planner
+    function toggleDayStop(id) {
+      const place = listings.find(p => p.id === id);
+      if (!place) return;
+      const dayObj = circuitDays[activeDayIdx];
+      const idx = dayObj.items.findIndex(i => i.id === id);
+
+      if (idx > -1) {
+        dayObj.items.splice(idx, 1);
+        notify(`Removed ${place.name} from Day ${dayObj.dayNumber}.`, 'info');
+      } else {
+        dayObj.items.push({ ...place, slotTime: place.defaultSlot || '10:30 AM' });
+        notify(`Added ${place.name} to Day ${dayObj.dayNumber}.`);
+      }
+
+      savePlanToStorage();
+      renderListings();
+      renderPlanner();
+    }
+
+    function switchDay(idx) {
+      activeDayIdx = idx;
+      renderListings();
+      renderPlanner();
+    }
+
+    function restoreDefaultCircuit() {
+      circuitDays = getDefaultCircuit();
+      savePlanToStorage();
+      renderListings();
+      renderPlanner();
+      notify('Reset to default 3-day circuit (Total: ₹500).');
+    }
+
+    function clearCurrentDay() {
+      circuitDays[activeDayIdx].items = [];
+      savePlanToStorage();
+      renderListings();
+      renderPlanner();
+      notify(`Cleared Day ${circuitDays[activeDayIdx].dayNumber}.`, 'info');
+    }
+
+    function moveStop(idx, delta) {
+      const list = circuitDays[activeDayIdx].items;
+      const target = idx + delta;
+      if (target < 0 || target >= list.length) return;
+      [list[idx], list[target]] = [list[target], list[idx]];
+      savePlanToStorage();
+      renderPlanner();
+    }
+
+    function renderPlanner() {
+      let totalStops = 0;
+      let totalCost = 0;
+
+      circuitDays.forEach(d => {
+        d.items.forEach(item => {
+          totalStops += 1;
+          totalCost += Number(item.price || 0);
+        });
+      });
+
+      document.getElementById('nav-plan-count').textContent = totalStops;
+      document.getElementById('summary-stops').textContent = totalStops;
+      document.getElementById('summary-cost').textContent = `₹${totalCost}`;
+
+      // Render Day Tabs
+      document.getElementById('day-tabs').innerHTML = circuitDays.map((d, i) => `
+        <button
+          onclick="switchDay(${i})"
+          class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer ${
+            i === activeDayIdx
+              ? 'bg-white text-forest-800'
+              : 'bg-forest-700 text-sandstone-100 hover:bg-forest-600'
+          }"
+        >
+          Day ${d.dayNumber} (${d.items.length})
+        </button>
+      `).join('');
+
+      const activeDay = circuitDays[activeDayIdx];
+      const dayCost = activeDay.items.reduce((sum, i) => sum + Number(i.price || 0), 0);
+
+      document.getElementById('day-title').textContent = `Day ${activeDay.dayNumber} Schedule`;
+      document.getElementById('day-subtitle').textContent = activeDay.subtitle || '';
+      document.getElementById('day-cost-pill').textContent = `Day ${activeDay.dayNumber} Cost: ₹${dayCost}`;
+
+      const listContainer = document.getElementById('day-schedule-list');
+      if (activeDay.items.length === 0) {
+        listContainer.innerHTML = `
+          <div class="border border-dashed border-sandstone-300 rounded-2xl p-8 text-center">
+            <p class="font-serif font-bold text-sandstone-900">No stops in Day ${activeDay.dayNumber}</p>
+            <p class="text-xs text-sandstone-800/75 mt-1">Click "+ Day ${activeDay.dayNumber}" on any card in the directory above to add stops.</p>
+          </div>
+        `;
+      } else {
+        listContainer.innerHTML = activeDay.items.map((item, idx) => {
+          const thumbSrc = getActivePhoto(item);
+          const timeDisplay = item.slotTime || item.defaultSlot || '10:00 AM';
+
+          return `
+            <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-sandstone-50 border border-sandstone-200">
+              <div class="w-22 sm:w-24 shrink-0 text-center py-2 px-2 rounded-xl bg-white border border-sandstone-200">
+                <span class="block text-[10px] font-bold uppercase text-terracotta-600">Stop ${idx + 1}</span>
+                <span class="block text-xs font-bold text-sandstone-900 mt-0.5">${timeDisplay}</span>
+              </div>
+
+              <img
+                src="${thumbSrc}"
+                onerror="this.onerror=null; this.src='${item.fallbackImage}';"
+                alt="${item.name}"
+                class="w-12 h-12 rounded-xl object-cover shrink-0 hidden sm:block border border-sandstone-200"
+              />
+
+              <div class="flex-1 min-w-0">
+                <span class="text-[11px] font-semibold text-forest-700">${item.category}</span>
+                <h4 class="font-serif font-bold text-base text-sandstone-900 truncate">${item.name}</h4>
+                <p class="text-xs text-sandstone-800/75 truncate">${item.location}</p>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs sm:text-sm font-bold text-sandstone-900 mr-1">
+                  ₹${item.price}
+                </span>
+                <div class="flex flex-col gap-1">
+                  <button onclick="moveStop(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="w-6 h-6 rounded bg-white border border-sandstone-200 text-[10px] disabled:opacity-30 cursor-pointer">▲</button>
+                  <button onclick="moveStop(${idx}, 1)" ${idx === activeDay.items.length - 1 ? 'disabled' : ''} class="w-6 h-6 rounded bg-white border border-sandstone-200 text-[10px] disabled:opacity-30 cursor-pointer">▼</button>
+                </div>
+                <button onclick="toggleDayStop('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-sandstone-200 hover:border-red-300 hover:text-red-700 text-xs font-semibold cursor-pointer">
+                  Remove
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('day-logistics-box').innerHTML = `
+        <div class="p-3.5 rounded-xl bg-white border border-sandstone-200 text-xs text-sandstone-800 leading-relaxed">
+          <strong class="block text-sandstone-900 mb-1">Day ${activeDay.dayNumber} Summary:</strong>
+          ${activeDay.routeNote || 'Custom circuit stops selected from the regional directory.'}
+        </div>
+        <div class="p-3.5 rounded-xl bg-white border border-sandstone-200 text-xs text-sandstone-800 leading-relaxed">
+          <strong class="block text-sandstone-900 mb-1">Full 3-Day Budget Breakdown:</strong>
+          Day 1 (₹180) + Day 2 (₹80) + Day 3 (₹240) = <strong>₹${totalCost}</strong>
+        </div>
+      `;
+    }
+
+    function copyPlanText() {
+      let text = `Deccan Trails — Bagalkot & Badami 3-Day Circuit Plan\n\n`;
+      let total = 0;
+      circuitDays.forEach(d => {
+        text += `Day ${d.dayNumber}: ${d.subtitle || ''}\n`;
+        d.items.forEach(item => {
+          total += Number(item.price || 0);
+          text += `  - ${item.slotTime || item.defaultSlot}: ${item.name} (${item.location}) — ₹${item.price}\n`;
+        });
+        text += `\n`;
+      });
+      text += `Total Estimated Cost: ₹${total}\n`;
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        notify('3-Day itinerary copied to clipboard.');
+      } catch (e) {
+        notify('Unable to copy itinerary.', 'info');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Vendor Submission Modal
+    function openVendorModal() {
+      const m = document.getElementById('vendor-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeVendorModal() {
+      const m = document.getElementById('vendor-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function registerNewBusiness(e) {
+      e.preventDefault();
+      const name = document.getElementById('biz-name').value.trim();
+      const category = document.getElementById('biz-cat').value;
+      const location = document.getElementById('biz-loc').value.trim();
+      const price = parseInt(document.getElementById('biz-price').value || '0', 10);
+      const timings = document.getElementById('biz-timings').value.trim();
+      const description = document.getElementById('biz-desc').value.trim();
+      const fileInput = document.getElementById('biz-photo-file');
+      const urlInput = document.getElementById('biz-photo-url').value.trim();
+
+      const fallbackPhoto = 'https://commons.wikimedia.org/wiki/Special:FilePath/Badami_cave_temples_view.jpg?width=900';
+      const fallbackUnsplash = 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=900&q=80';
+
+      const finalizeAdd = (chosenImage) => {
+        listings.unshift({
+          id: 'custom-' + Date.now(),
+          name,
+          category,
+          location,
+          timings,
+          price,
+          priceLabel: price === 0 ? 'Free Entry' : 'Local Tariff',
+          defaultSlot: '11:00 AM',
+          image: chosenImage || urlInput || fallbackPhoto,
+          fallbackImage: fallbackUnsplash,
+          description,
+          notes: [
+            `Timings: ${timings}`,
+            'Registered on Deccan Trails Bagalkot Business Desk'
+          ]
+        });
+
+        e.target.reset();
+        closeVendorModal();
+        filterByCategory('All');
+        notify(`"${name}" published to directory.`);
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (ev) => finalizeAdd(ev.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        finalizeAdd('');
+      }
+    }
+
+    function notify(msg, kind = 'success') {
+      const box = document.getElementById('toast-box');
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium ${
+        kind === 'success'
+          ? 'bg-forest-800 text-white border-forest-700'
+          : 'bg-white text-sandstone-900 border-sandstone-200'
+      }`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+  </script>
+</body>
+</html>
